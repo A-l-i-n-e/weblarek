@@ -2,11 +2,16 @@ import { Item } from '../../types/index';
 
 export class ProductCatalog {
     private itemsArray: Item[] = [];
-    private itemCard: Item | null = null;
+    private itemCardId: string | null = null;
 
     // Сохраняем массив товаров в каталоге
     setItemsArray(items: Item[]): void {
         this.itemsArray = items;
+
+        // Сбрасываем выбор, если товара больше нет в каталоге
+        if (this.itemCardId !== null && !this.getItem(this.itemCardId)) {
+            this.itemCardId = null;
+        }
     }
 
     // Получаем массив товаров
@@ -19,13 +24,17 @@ export class ProductCatalog {
         return this.itemsArray.find(item => item.id === id);
     }
 
-    // Сохраняем товар, который пользователь выбрал
+    // Сохраняем ID выбранного товара
     setItemCard(item: Item): void {
-        this.itemCard = item;
+        this.itemCardId = item.id;
     }
 
-    // Получаем товар, который пользователь выбрал
+    // Получаем выбранный товар из актуального каталога
     getItemCard(): Item | null {
-        return this.itemCard;
+        if (this.itemCardId === null) {
+            return null;
+        }
+
+        return this.getItem(this.itemCardId) ?? null;
     }
 }

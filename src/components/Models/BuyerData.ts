@@ -8,7 +8,21 @@ export class BuyerData {
 
     // Сохраняем данные покупателя
     setData(data: Partial<Buyer>): void {
-        Object.assign(this, data);
+        if (data.payment !== undefined) {
+            this.payment = data.payment;
+        }
+
+        if (data.email !== undefined) {
+            this.email = data.email;
+        }
+
+        if (data.phone !== undefined) {
+            this.phone = data.phone;
+        }
+
+        if (data.address !== undefined) {
+            this.address = data.address;
+        }
     }
 
     // Получаем данные покупателя
